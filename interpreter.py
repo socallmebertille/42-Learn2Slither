@@ -1,6 +1,17 @@
 import numpy as np
 
 
+DIRECTIONS = ('UP', 'DOWN', 'LEFT', 'RIGHT')
+REWARDS = {
+    'GREEN': 20,
+    'RED': -10,
+    'MOVE': -0.5,
+    'WALL': -50,
+    'SELF': -50,
+    'ZERO_LENGTH': -50,
+}
+
+
 def get_vision(board):
     """Return what the snake sees from its head, in the 4 directions."""
     i, j = board.snake[0]
@@ -24,3 +35,22 @@ def display_vision(board):
             else:
                 row.append(' ')
         print(' '.join(row).rstrip())
+
+
+def get_state(vision):
+    """Summarize the vision: first object seen and whether it is adjacent."""
+    state = []
+    for direction in DIRECTIONS:
+        cells = vision[direction]
+        for k, cell in enumerate(cells):
+            # find the index of the first cell that is not '0'
+            # add that cell and (index == 0) to state
+            if cell != '0':
+                state.append((cell, k == 0))
+                break
+    return tuple(state)
+
+
+def get_reward(event):
+    """Return the reward the agent gets for this event."""
+    return REWARDS[event]
