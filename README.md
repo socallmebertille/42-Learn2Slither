@@ -41,14 +41,15 @@ uv pip install -r requirements.txt              # installation of dependencies (
 
 ```
 learn2slither/
-└── main.py
+├── board.py
+└── interpreter.py
 
 ```
 
 <h3>Usage</h3>
 
 ```bash
-usage: main.py [-h]
+usage: board.py [-h]
 
 Snake
 
