@@ -62,6 +62,8 @@ if __name__ == "__main__":
         load(agent, args.load)
         print(f"Load trained model from {args.load}")
     best_length, best_duration = 0, 0
+    if args.dontlearn:
+        agent.epsilon = 0
     for session in range(sessions):
         if not args.dontlearn:
             # decrease epsilon from 1 to 0.01 over the sessions
