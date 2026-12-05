@@ -1,8 +1,8 @@
+import argparse
 from agent import Agent
 from board import Board
 from files import save, load
 from interpreter import get_reward, get_state, get_vision
-import argparse
 
 GAME_OVER = ('WALL', 'SELF', 'ZERO_LENGTH')
 # moves without a green apple before we stop the game to avoid infinite loop
