@@ -60,6 +60,7 @@ if __name__ == "__main__":
     agent = Agent()
     if args.load:
         load(agent, args.load)
+        print(f"Load trained model from {args.load}")
     best_length, best_duration = 0, 0
     for session in range(sessions):
         if not args.dontlearn:
@@ -72,3 +73,4 @@ if __name__ == "__main__":
           f"max duration = {best_duration}")
     if args.save:
         save(agent, args.save)
+        print(f"Save learning state in {args.save}")
