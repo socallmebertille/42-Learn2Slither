@@ -1,4 +1,5 @@
 import argparse
+import sys
 from agent import Agent
 from board import Board
 from display import Display
@@ -33,11 +34,11 @@ def play_session(agent, learn=True, display=None):
     duration = 0
     hunger = 0
     while hunger < MAX_HUNGER:
-        # 1. the agent chooses an action, the board plays it
-        action = agent.choose_action(state)
         if display is not None:
             display_vision(board)
-        print(action)
+            print(action)
+        # 1. the agent chooses an action, the board plays it
+        action = agent.choose_action(state)
         move = board.move(action)
         if display is not None:
             display.draw(board)
@@ -72,7 +73,11 @@ if __name__ == "__main__":
     sessions = args.sessions
     agent = Agent()
     if args.load:
-        load(agent, args.load)
+        try:
+            load(agent, args.load)
+        except (OSError, ValueError) as e:
+            print(f"Cannot load model from {args.load}: {e}")
+            sys.exit(1)
         print(f"Load trained model from {args.load}")
     best_length, best_duration = 0, 0
     if args.dontlearn:
