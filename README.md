@@ -95,13 +95,6 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame  # noqa: E402
 ```
 
-- `argparse` with single dash options
-
-```python
-parser.add_argument('-sessions', type=int, default=10)    # read as args.sessions
-parser.add_argument('-step-by-step', action='store_true') # read as args.step_by_step
-```
-
 <h3>Reinforcement learning and Q-learning</h3>
 
 > **Reinforcement learning:** an agent learns how to behave in an environment by trial and error. Each action gives a reward (positive or negative), and the agent adapts to get the most rewards over time.
