@@ -1,8 +1,9 @@
 import argparse
 from agent import Agent
 from board import Board
+from display import Display
 from files import save, load
-from interpreter import get_reward, get_state, get_vision
+from interpreter import display_vision, get_reward, get_state, get_vision
 
 GAME_OVER = ('WALL', 'SELF', 'ZERO_LENGTH')
 # moves without a green apple before we stop the game to avoid infinite loop
@@ -15,12 +16,18 @@ def parse_args():
     parser.add_argument('-save', help="file to save the model to")
     parser.add_argument('-load', help="file to load a model from")
     parser.add_argument('-dontlearn', action='store_true')
+    parser.add_argument('-visual', choices=['on', 'off'], default='off')
+    parser.add_argument('-speed', type=int, default=5,
+                        help="moves per second when visual is on")
+    parser.add_argument('-step-by-step', action='store_true')
     return parser.parse_args()
 
 
-def play_session(agent, learn=True):
+def play_session(agent, learn=True, display=None):
     """Play one game. Return (max length, duration)."""
     board = Board()
+    if display is not None:
+        display.draw(board)
     state = get_state(get_vision(board))
     max_length = len(board.snake)
     duration = 0
@@ -28,7 +35,13 @@ def play_session(agent, learn=True):
     while hunger < MAX_HUNGER:
         # 1. the agent chooses an action, the board plays it
         action = agent.choose_action(state)
+        if display is not None:
+            display_vision(board)
+        print(action)
         move = board.move(action)
+        if display is not None:
+            display.draw(board)
+            display.wait()
         # 2. duration + 1; hunger back to 0 on 'GREEN', else + 1
         duration += 1
         if move == 'GREEN':
@@ -64,11 +77,16 @@ if __name__ == "__main__":
     best_length, best_duration = 0, 0
     if args.dontlearn:
         agent.epsilon = 0
+    if args.visual == 'on':
+        display = Display(10, args.speed, args.step_by_step)
+    else:
+        display = None
     for session in range(sessions):
         if not args.dontlearn:
             # decrease epsilon from 1 to 0.01 over the sessions
             agent.epsilon = max(0.01, 1 - session / (0.8 * sessions))
-        length, duration = play_session(agent, learn=not args.dontlearn)
+        length, duration = play_session(agent, learn=not args.dontlearn,
+                                        display=display)
         best_length = max(best_length, length)
         best_duration = max(best_duration, duration)
     print(f"Game over, max length = {best_length}, "
