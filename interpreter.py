@@ -34,7 +34,7 @@ def display_vision(board):
                 row.append(walled[r, c])  # what is in that cell
             else:
                 row.append(' ')
-        print(' '.join(row).rstrip())
+        print(''.join(row).rstrip())
 
 
 def get_state(vision):
