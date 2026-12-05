@@ -36,9 +36,11 @@ def play_session(agent, learn=True, display=None):
     while hunger < MAX_HUNGER:
         if display is not None:
             display_vision(board)
-            print(action)
         # 1. the agent chooses an action, the board plays it
         action = agent.choose_action(state)
+        if display is not None:
+            print(action)
+        move = board.move(action)
         move = board.move(action)
         if display is not None:
             display.draw(board)
