@@ -98,5 +98,9 @@ if __name__ == "__main__":
     print(f"Game over, max length = {best_length}, "
           f"max duration = {best_duration}")
     if args.save:
-        save(agent, args.save)
+        try:
+            save(agent, args.save)
+        except OSError as e:
+            print(f"Cannot save model to {args.save}: {e}")
+            sys.exit(1)
         print(f"Save learning state in {args.save}")
