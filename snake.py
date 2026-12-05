@@ -1,10 +1,21 @@
 from agent import Agent
 from board import Board
+from files import save, load
 from interpreter import get_reward, get_state, get_vision
+import argparse
 
 GAME_OVER = ('WALL', 'SELF', 'ZERO_LENGTH')
 # moves without a green apple before we stop the game to avoid infinite loop
 MAX_HUNGER = 200
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Learn2Slither")
+    parser.add_argument('-sessions', type=int, default=10)
+    parser.add_argument('-save', help="file to save the model to")
+    parser.add_argument('-load', help="file to load a model from")
+    parser.add_argument('-dontlearn', action='store_true')
+    return parser.parse_args()
 
 
 def play_session(agent, learn=True):
@@ -44,8 +55,11 @@ def play_session(agent, learn=True):
 
 
 if __name__ == "__main__":
-    sessions = 1000
+    args = parse_args()
+    sessions = args.sessions
     agent = Agent()
+    if args.load:
+        load(agent, args.load)
     best_length, best_duration = 0, 0
     for session in range(sessions):
         # decrease epsilon from 1 to 0.01 over the sessions
@@ -55,3 +69,5 @@ if __name__ == "__main__":
         best_duration = max(best_duration, duration)
     print(f"Game over, max length = {best_length}, "
           f"max duration = {best_duration}")
+    if args.save:
+        save(agent, args.save)
