@@ -1,6 +1,7 @@
 import sys
-
-import pygame
+import os
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
+import pygame  # noqa: E402
 
 # size of one cell, in pixels
 CELL = 40
