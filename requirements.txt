@@ -1,5 +1,3 @@
-numpy        # dynamic array and measurements
-pygame       # design frame
-flake8       # python norm
-tqdm         # progress bar on training sessions
-matplotlib   # graphs
+numpy==2.4.3        # board as an array, vision slicing
+pygame==2.6.1       # graphical window
+flake8==7.3.0       # python norm
