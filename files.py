@@ -15,4 +15,4 @@ def load(agent, path):
     with open(path) as f:
         data = json.load(f)
     agent.q = {ast.literal_eval(key): np.array(scores)
-              for key, scores in data.items()}
+               for key, scores in data.items()}
