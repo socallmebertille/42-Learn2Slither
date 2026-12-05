@@ -87,14 +87,23 @@ if __name__ == "__main__":
         display = Display(10, args.speed, args.step_by_step)
     else:
         display = None
-    for session in range(sessions):
-        if not args.dontlearn:
-            # decrease epsilon from 1 to 0.01 over the sessions
-            agent.epsilon = max(0.01, 1 - session / (0.8 * sessions))
-        length, duration = play_session(agent, learn=not args.dontlearn,
-                                        display=display)
-        best_length = max(best_length, length)
-        best_duration = max(best_duration, duration)
+    session = 0
+    try:
+        for session in range(sessions):
+            if not args.dontlearn:
+                # decrease epsilon from 1 to 0.01 over the sessions
+                agent.epsilon = max(0.01, 1 - session / (0.8 * sessions))
+            length, duration = play_session(agent, learn=not args.dontlearn,
+                                            display=display)
+            best_length = max(best_length, length)
+            best_duration = max(best_duration, duration)
+    except KeyboardInterrupt:
+        # Ctrl+C or window closed: stop here, but still print and save
+        print("\nInterrupted, stopping after "
+              f"{session} complete session(s)")
+    finally:
+        if display is not None:
+            display.close()
     print(f"Game over, max length = {best_length}, "
           f"max duration = {best_duration}")
     if args.save:
