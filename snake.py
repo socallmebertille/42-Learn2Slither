@@ -41,7 +41,6 @@ def play_session(agent, learn=True, display=None):
         if display is not None:
             print(action)
         move = board.move(action)
-        move = board.move(action)
         if display is not None:
             display.draw(board)
             display.wait()
