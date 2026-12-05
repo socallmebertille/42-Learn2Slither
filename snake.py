@@ -62,9 +62,10 @@ if __name__ == "__main__":
         load(agent, args.load)
     best_length, best_duration = 0, 0
     for session in range(sessions):
-        # decrease epsilon from 1 to 0.01 over the sessions
-        agent.epsilon = max(0.01, 1 - session / (0.8 * sessions))
-        length, duration = play_session(agent)
+        if not args.dontlearn:
+            # decrease epsilon from 1 to 0.01 over the sessions
+            agent.epsilon = max(0.01, 1 - session / (0.8 * sessions))
+        length, duration = play_session(agent, learn=not args.dontlearn)
         best_length = max(best_length, length)
         best_duration = max(best_duration, duration)
     print(f"Game over, max length = {best_length}, "
