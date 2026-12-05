@@ -1,4 +1,3 @@
-import sys
 import os
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 import pygame  # noqa: E402
@@ -34,13 +33,17 @@ class Display:
                     pygame.draw.rect(self.screen, COLORS[cell], rect)
         pygame.display.flip()
 
+    def close(self):
+        """Close the window."""
+        pygame.quit()
+
     def wait(self):
         """Pause between two moves: a delay, or a key in step-by-step."""
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    pygame.quit()
-                    sys.exit(0)
+                    # same path as Ctrl+C: snake.py saves and exits cleanly
+                    raise KeyboardInterrupt
                 if event.type == pygame.KEYDOWN and self.step_by_step:
                     return
             if not self.step_by_step:
