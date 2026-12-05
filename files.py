@@ -3,16 +3,16 @@ import json
 import numpy as np
 
 
-def save(self, path):
+def save(agent, path):
     """Write the Q-table to a JSON file."""
-    data = {repr(state): scores.tolist() for state, scores in self.q.items()}
+    data = {repr(state): scores.tolist() for state, scores in agent.q.items()}
     with open(path, 'w') as f:
         json.dump(data, f)
 
 
-def load(self, path):
+def load(agent, path):
     """Read the Q-table from a JSON file written by save()."""
     with open(path) as f:
         data = json.load(f)
-    self.q = {ast.literal_eval(key): np.array(scores)
+    agent.q = {ast.literal_eval(key): np.array(scores)
               for key, scores in data.items()}
