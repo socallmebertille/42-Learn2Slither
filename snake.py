@@ -76,7 +76,7 @@ if __name__ == "__main__":
     if args.load:
         try:
             load(agent, args.load)
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, SyntaxError, AttributeError) as e:
             print(f"Cannot load model from {args.load}: {e}")
             sys.exit(1)
         print(f"Load trained model from {args.load}")
